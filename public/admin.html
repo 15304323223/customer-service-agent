@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>管理后台 · 智能客服</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin-page">
+  <header class="admin-header">
+    <div class="brand">
+      <span class="logo">⚙️</span>
+      <div>
+        <h1>智能客服 · 管理后台</h1>
+        <p class="subtitle">对话监控 · 满意度统计 · 人工接管</p>
+      </div>
+    </div>
+    <nav class="admin-nav">
+      <a href="/" class="nav-link">💬 客服端</a>
+      <button id="refreshBtn" class="nav-link">🔄 刷新</button>
+    </nav>
+  </header>
+
+  <main class="admin-main">
+    <!-- 统计卡片 -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">总会话数</div>
+        <div class="stat-value" id="statTotal">-</div>
+      </div>
+      <div class="stat-card active">
+        <div class="stat-label">进行中</div>
+        <div class="stat-value" id="statActive">-</div>
+      </div>
+      <div class="stat-card transfer">
+        <div class="stat-label">已转人工</div>
+        <div class="stat-value" id="statTransferred">-</div>
+      </div>
+      <div class="stat-card closed">
+        <div class="stat-label">已结束</div>
+        <div class="stat-value" id="statClosed">-</div>
+      </div>
+      <div class="stat-card rating">
+        <div class="stat-label">平均满意度</div>
+        <div class="stat-value" id="statAvgScore">-</div>
+        <div class="stat-extra" id="statRatedCount">0 次评价</div>
+      </div>
+    </section>
+
+    <!-- 评分分布 & 意图分布 -->
+    <section class="charts-row">
+      <div class="chart-card">
+        <h3>⭐ 评分分布</h3>
+        <div class="bar-chart" id="scoreDistChart"></div>
+      </div>
+      <div class="chart-card">
+        <h3>🧠 意图分布</h3>
+        <div class="bar-chart" id="intentChart"></div>
+      </div>
+    </section>
+
+    <!-- 主体两栏：会话列表 + 详情 -->
+    <section class="content-row">
+      <aside class="session-list">
+        <div class="list-header">
+          <h3>💬 会话列表</h3>
+          <select id="filterStatus">
+            <option value="all">全部</option>
+            <option value="bot">机器人</option>
+            <option value="transferred">转人工</option>
+            <option value="human">人工服务中</option>
+            <option value="closed">已结束</option>
+          </select>
+        </div>
+        <ul id="sessionList"></ul>
+      </aside>
+
+      <div class="session-detail" id="sessionDetail">
+        <div class="empty">
+          <p>👈 请选择一个会话查看详情</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>

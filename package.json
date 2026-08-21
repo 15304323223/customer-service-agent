@@ -1,0 +1,26 @@
+{
+  "name": "customer-service-agent",
+  "version": "1.0.0",
+  "description": "智能客服 Agent Web 应用：多轮对话 + FAQ 知识库 + 意图识别 + 自动转人工 + 对话持久化 + 管理后台统计",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "agent",
+    "chatbot",
+    "customer-service",
+    "codebuddy-sdk"
+  ],
+  "author": "WorkBuddy",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "uuid": "^9.0.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

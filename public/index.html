@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智能客服小助手</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="chat-page">
+  <div class="chat-container">
+    <header class="chat-header">
+      <div class="avatar">🤖</div>
+      <div class="header-info">
+        <h1>智能客服小助手</h1>
+        <p class="status"><span class="dot online"></span> 在线 · 平均 1 秒响应</p>
+      </div>
+      <div class="header-actions">
+        <a href="/admin.html" class="link-btn" title="管理后台">⚙️ 后台</a>
+      </div>
+    </header>
+
+    <div id="messages" class="messages" aria-live="polite"></div>
+
+    <div class="quick-questions" id="quickQuestions">
+      <span class="quick-label">常见问题：</span>
+      <button class="quick-btn" data-text="我想申请退款，怎么办？">💰 申请退款</button>
+      <button class="quick-btn" data-text="怎么查询我的订单？">📦 查询订单</button>
+      <button class="quick-btn" data-text="App 登录不上去怎么办？">🔧 技术问题</button>
+      <button class="quick-btn transfer" data-text="转人工">👤 转人工</button>
+    </div>
+
+    <form id="composer" class="composer" autocomplete="off">
+      <textarea
+        id="input"
+        placeholder="请输入您的问题，回车发送，Shift+Enter 换行..."
+        rows="1"
+        maxlength="500"
+      ></textarea>
+      <button type="submit" id="sendBtn" class="send-btn">发送</button>
+    </form>
+
+    <div id="ratingPanel" class="rating-panel hidden">
+      <p>请对本次服务进行评价：</p>
+      <div class="stars" id="stars">
+        <span data-score="1">⭐</span>
+        <span data-score="2">⭐</span>
+        <span data-score="3">⭐</span>
+        <span data-score="4">⭐</span>
+        <span data-score="5">⭐</span>
+      </div>
+      <input type="text" id="ratingComment" placeholder="留言（可选）" maxlength="100" />
+      <div class="rating-actions">
+        <button id="submitRating" class="primary">提交评价</button>
+        <button id="skipRating" class="ghost">跳过</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="chat.js"></script>
+</body>
+</html>
